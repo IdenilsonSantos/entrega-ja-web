@@ -34,9 +34,10 @@ export function SettingsPage() {
     }
   };
   return (
-    <div className="max-w-2xl">
+    <div>
       <PageHeader title="Regras da plataforma" description="Mudanças valem para os próximos pedidos e ficam na auditoria." />
-      <div className="grid gap-5">
+      {/* desktop: os três grupos de regras lado a lado */}
+      <div className="grid gap-5 lg:grid-cols-3 lg:items-start">
         <Card className="grid gap-4">
           <h2 className="text-lg">Comissão</h2>
           <Field label="Comissão sobre o subtotal" hint="Descontada do valor que a loja recebe">
@@ -45,7 +46,7 @@ export function SettingsPage() {
         </Card>
         <Card className="grid gap-4">
           <h2 className="text-lg">Pagamento do entregador</h2>
-          <div className="grid gap-4 sm:grid-cols-2">
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1 2xl:grid-cols-2">
             <Field label="Valor fixo por corrida">{(p) => <MoneyInput {...p} value={v.courierBaseCents} onChange={(c) => setV({ ...v, courierBaseCents: c ?? 0 })} />}</Field>
             <Field label="Mais, por km">{(p) => <MoneyInput {...p} value={v.courierPerKmCents} onChange={(c) => setV({ ...v, courierPerKmCents: c ?? 0 })} />}</Field>
           </div>
@@ -57,7 +58,7 @@ export function SettingsPage() {
             {(p) => <Input {...p} type="number" min={1} max={30} step={0.5} value={v.dispatchRadiusKm} onChange={(e) => setV({ ...v, dispatchRadiusKm: Number(e.target.value) })} suffix="km" className="max-w-40" />}
           </Field>
         </Card>
-        <Button size="lg" className="justify-self-start" loading={busy} onClick={save}>
+        <Button size="lg" className="justify-self-start lg:col-span-full" loading={busy} onClick={save}>
           Salvar regras
         </Button>
       </div>

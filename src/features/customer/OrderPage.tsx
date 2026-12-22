@@ -107,7 +107,7 @@ export function OrderPage() {
   const eta = o.status === 'PREPARING' && o.acceptedAt ? Math.max(5, o.store.prepTimeMin - minutesSince(o.acceptedAt)) : null;
 
   return (
-    <div className="mx-auto max-w-5xl">
+    <div>
       <div className="mb-4 flex items-center gap-3">
         <IconButton icon={ArrowLeft} label="Voltar" onClick={() => navigate('/pedidos')} />
         <div className="grid min-w-0 flex-1">
@@ -138,15 +138,17 @@ export function OrderPage() {
           </section>
 
           {o.courier && (
-            <Card className="flex flex-wrap items-center gap-4">
-              <Avatar name={o.courier.name} src={o.courier.avatarUrl} size={52} />
-              <div className="grid min-w-0 flex-1">
-                <strong className="text-ink">{o.courier.name}</strong>
+            <Card className="flex items-center gap-4 max-sm:gap-3 max-sm:p-4">
+              <Avatar name={o.courier.name} src={o.courier.avatarUrl} size={48} />
+              {/* no celular a placa desce para baixo do nome: lado a lado, o nome ficava espremido */}
+              <div className="grid min-w-0 flex-1 gap-0.5">
+                <strong className="truncate text-ink">{o.courier.name}</strong>
                 <span className="text-sm text-muted">{vehicleText(o.courier.vehicle) ?? 'Entregador'}</span>
+                {o.courier.vehicle?.plate && <Plate plate={o.courier.vehicle.plate} className="mt-1.5 sm:hidden" />}
               </div>
-              {o.courier.vehicle?.plate && <Plate plate={o.courier.vehicle.plate} />}
+              {o.courier.vehicle?.plate && <Plate plate={o.courier.vehicle.plate} className="max-sm:hidden" />}
               {o.courier.phone && active && (
-                <a href={phoneLink(o.courier.phone)} className={buttonClass({ variant: 'outline', size: 'sm' })}>
+                <a href={phoneLink(o.courier.phone)} className={buttonClass({ variant: 'outline', size: 'sm' })} aria-label="Ligar para o entregador">
                   <Phone size={15} aria-hidden /> Ligar
                 </a>
               )}

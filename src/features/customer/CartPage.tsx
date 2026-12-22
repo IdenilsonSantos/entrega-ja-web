@@ -72,7 +72,7 @@ export function CartPage() {
   };
 
   return (
-    <div className="mx-auto grid max-w-5xl gap-8 lg:grid-cols-[1fr_380px] lg:items-start">
+    <div className="grid gap-8 lg:grid-cols-[1fr_400px] lg:items-start">
       <div className="grid gap-8">
         <section>
           <h1 className="mb-1">Sacola</h1>

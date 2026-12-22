@@ -142,117 +142,123 @@ function ActiveDelivery({ o }: { o: Order }) {
   ];
 
   return (
-    <Card className="grid gap-4">
-      <div className="flex items-baseline justify-between gap-3">
-        <span className="text-[26px] leading-none font-extrabold text-ink tabular-nums">#{o.number}</span>
-        <span className="text-sm font-bold text-ink">{money(o.courierFeeCents ?? 0)}</span>
-      </div>
-
-      {goingToStore ? (
-        <div className="grid gap-1">
-          <span className="text-sm text-muted">{o.status === 'PREPARING' ? 'A loja ainda está preparando. Pode ir indo.' : 'Pronto para retirar'}</span>
-          <strong className="text-lg text-ink">{o.store.name}</strong>
-          <span className="text-sm">{o.store.address}</span>
+    // no desktop: dados e ações à esquerda, mapa grande à direita; no celular, tudo empilhado
+    <Card className="grid gap-4 lg:grid-cols-[minmax(340px,1fr)_minmax(0,1.35fr)] lg:grid-rows-[auto_1fr] lg:gap-x-6 lg:p-6">
+      <div className="grid content-start gap-4 lg:col-start-1">
+        <div className="flex items-baseline justify-between gap-3">
+          <span className="text-[26px] leading-none font-extrabold text-ink tabular-nums">#{o.number}</span>
+          <span className="text-sm font-bold text-ink">{money(o.courierFeeCents ?? 0)}</span>
         </div>
-      ) : (
-        <div className="grid gap-1">
-          <span className="text-sm text-muted">Entregar para</span>
-          <strong className="text-lg text-ink">{o.customer?.name}</strong>
-          <span className="text-sm">{[o.deliveryAddress, o.deliveryComplement].filter(Boolean).join(', ')}</span>
-          {o.deliveryReference && <span className="text-[13px] text-muted">{o.deliveryReference}</span>}
-        </div>
-      )}
 
-      <DeliveryMap points={points} path={path} className="h-56" />
-      {etaMin && route && (
-        <p className="-mt-2 text-sm text-text">
-          <b className="text-ink">{etaMin} min</b> até {goingToStore ? 'a loja' : 'a cliente'}, {km(route.distanceKm)} pelo caminho
-        </p>
-      )}
-      <div className="flex flex-wrap gap-2">
-        <a href={mapsLink(target.lat, target.lng)} target="_blank" rel="noreferrer" className={buttonClass({ variant: 'outline', size: 'sm' })}>
-          <Navigation size={15} /> Abrir rota
-        </a>
-        {!goingToStore && o.customer?.phone && (
-          <a href={phoneLink(o.customer.phone)} className={buttonClass({ variant: 'outline', size: 'sm' })}>
-            <Phone size={15} /> Ligar para a cliente
-          </a>
-        )}
-        {goingToStore && o.store.phone && (
-          <a href={phoneLink(o.store.phone)} className={buttonClass({ variant: 'outline', size: 'sm' })}>
-            <Phone size={15} /> Ligar para a loja
-          </a>
-        )}
-      </div>
-
-      {Simulator && (
-        <Suspense fallback={null}>
-          <Simulator target={target} label={goingToStore ? 'a loja' : 'a cliente'} />
-        </Suspense>
-      )}
-
-      {o.status === 'READY' && (
-        <Button full loading={busy} onClick={() => run(() => api.post(`/courier/orders/${o.id}/pickup`))}>
-          Retirei o pedido
-        </Button>
-      )}
-      {o.status === 'PICKED_UP' && (
-        <div className="grid gap-3 border-t border-line pt-4">
-          <details className="text-sm">
-            <summary className="cursor-pointer font-bold text-ink">Conferir itens ({o.items.reduce((s, i) => s + i.qty, 0)})</summary>
-            <div className="pt-3">
-              <OrderItems items={o.items} prices={false} />
-            </div>
-          </details>
-          <Alert tone={o.paymentMethod === 'CASH' ? 'warn' : 'info'}>
-            Receber {money(o.totalCents)}: {PAYMENT[o.paymentMethod].toLowerCase()}
-            {o.changeForCents ? `, levar troco para ${money(o.changeForCents)}` : ''}.
-          </Alert>
-          <label htmlFor={`code-${o.id}`} className="text-sm font-bold text-ink">
-            Código que a cliente informar
-          </label>
-          <div className="grid gap-2">
-            <Input
-              id={`code-${o.id}`}
-              inputMode="numeric"
-              autoComplete="one-time-code"
-              maxLength={4}
-              value={code}
-              onChange={(e) => setCode(e.target.value.replace(/\D/g, ''))}
-              className={cn('text-center text-2xl font-extrabold tracking-[0.5em]', shake && 'animate-shake')}
-              placeholder="0000"
-            />
-            <Button
-              full
-              variant="success"
-              loading={busy}
-              disabled={code.length !== 4}
-              onClick={async () => {
-                const ok = await run(() => api.post(`/courier/orders/${o.id}/deliver`, { code }));
-                if (ok) toast.success('Entrega confirmada', `${money(o.courierFeeCents ?? 0)} somados aos seus ganhos.`);
-                else {
-                  setShake(true);
-                  setTimeout(() => setShake(false), 500);
-                }
-              }}
-            >
-              Confirmar entrega
-            </Button>
+        {goingToStore ? (
+          <div className="grid gap-1">
+            <span className="text-sm text-muted">{o.status === 'PREPARING' ? 'A loja ainda está preparando. Pode ir indo.' : 'Pronto para retirar'}</span>
+            <strong className="text-lg text-ink">{o.store.name}</strong>
+            <span className="text-sm">{o.store.address}</span>
           </div>
+        ) : (
+          <div className="grid gap-1">
+            <span className="text-sm text-muted">Entregar para</span>
+            <strong className="text-lg text-ink">{o.customer?.name}</strong>
+            <span className="text-sm">{[o.deliveryAddress, o.deliveryComplement].filter(Boolean).join(', ')}</span>
+            {o.deliveryReference && <span className="text-[13px] text-muted">{o.deliveryReference}</span>}
+          </div>
+        )}
+      </div>
+
+      <DeliveryMap points={points} path={path} className="h-56 sm:h-72 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:h-full lg:min-h-[480px]" />
+
+      <div className="grid content-start gap-4 lg:col-start-1">
+        {etaMin && route && (
+          <p className="-mt-2 text-sm text-text lg:mt-0">
+            <b className="text-ink">{etaMin} min</b> até {goingToStore ? 'a loja' : 'a cliente'}, {km(route.distanceKm)} pelo caminho
+          </p>
+        )}
+        <div className="flex flex-wrap gap-2">
+          <a href={mapsLink(target.lat, target.lng)} target="_blank" rel="noreferrer" className={buttonClass({ variant: 'outline', size: 'sm' })}>
+            <Navigation size={15} /> Abrir rota
+          </a>
+          {!goingToStore && o.customer?.phone && (
+            <a href={phoneLink(o.customer.phone)} className={buttonClass({ variant: 'outline', size: 'sm' })}>
+              <Phone size={15} /> Ligar para a cliente
+            </a>
+          )}
+          {goingToStore && o.store.phone && (
+            <a href={phoneLink(o.store.phone)} className={buttonClass({ variant: 'outline', size: 'sm' })}>
+              <Phone size={15} /> Ligar para a loja
+            </a>
+          )}
         </div>
-      )}
-      {o.status !== 'PICKED_UP' && (
-        <button
-          type="button"
-          className="justify-self-start text-sm font-bold text-muted hover:text-danger"
-          onClick={async () => {
-            const reason = await confirm({ title: 'Desistir desta entrega?', description: 'O pedido volta para a busca e outro entregador recebe a oferta.', tone: 'danger', confirmLabel: 'Desistir', reason: { label: 'Motivo' } });
-            if (typeof reason === 'string') run(() => api.post(`/courier/orders/${o.id}/drop`, { reason }));
-          }}
-        >
-          Não vou conseguir fazer esta entrega
-        </button>
-      )}
+
+        {Simulator && (
+          <Suspense fallback={null}>
+            <Simulator target={target} label={goingToStore ? 'a loja' : 'a cliente'} />
+          </Suspense>
+        )}
+
+        {o.status === 'READY' && (
+          <Button full loading={busy} onClick={() => run(() => api.post(`/courier/orders/${o.id}/pickup`))}>
+            Retirei o pedido
+          </Button>
+        )}
+        {o.status === 'PICKED_UP' && (
+          <div className="grid gap-3 border-t border-line pt-4">
+            <details className="text-sm">
+              <summary className="cursor-pointer font-bold text-ink">Conferir itens ({o.items.reduce((s, i) => s + i.qty, 0)})</summary>
+              <div className="pt-3">
+                <OrderItems items={o.items} prices={false} />
+              </div>
+            </details>
+            <Alert tone={o.paymentMethod === 'CASH' ? 'warn' : 'info'}>
+              Receber {money(o.totalCents)}: {PAYMENT[o.paymentMethod].toLowerCase()}
+              {o.changeForCents ? `, levar troco para ${money(o.changeForCents)}` : ''}.
+            </Alert>
+            <label htmlFor={`code-${o.id}`} className="text-sm font-bold text-ink">
+              Código que a cliente informar
+            </label>
+            <div className="grid gap-2">
+              <Input
+                id={`code-${o.id}`}
+                inputMode="numeric"
+                autoComplete="one-time-code"
+                maxLength={4}
+                value={code}
+                onChange={(e) => setCode(e.target.value.replace(/\D/g, ''))}
+                className={cn('text-center text-2xl font-extrabold tracking-[0.5em]', shake && 'animate-shake')}
+                placeholder="0000"
+              />
+              <Button
+                full
+                variant="success"
+                loading={busy}
+                disabled={code.length !== 4}
+                onClick={async () => {
+                  const ok = await run(() => api.post(`/courier/orders/${o.id}/deliver`, { code }));
+                  if (ok) toast.success('Entrega confirmada', `${money(o.courierFeeCents ?? 0)} somados aos seus ganhos.`);
+                  else {
+                    setShake(true);
+                    setTimeout(() => setShake(false), 500);
+                  }
+                }}
+              >
+                Confirmar entrega
+              </Button>
+            </div>
+          </div>
+        )}
+        {o.status !== 'PICKED_UP' && (
+          <button
+            type="button"
+            className="justify-self-start text-sm font-bold text-muted hover:text-danger"
+            onClick={async () => {
+              const reason = await confirm({ title: 'Desistir desta entrega?', description: 'O pedido volta para a busca e outro entregador recebe a oferta.', tone: 'danger', confirmLabel: 'Desistir', reason: { label: 'Motivo' } });
+              if (typeof reason === 'string') run(() => api.post(`/courier/orders/${o.id}/drop`, { reason }));
+            }}
+          >
+            Não vou conseguir fazer esta entrega
+          </button>
+        )}
+      </div>
     </Card>
   );
 }
@@ -265,7 +271,7 @@ export function CourierHome() {
   if (!status.approved) {
     const missing = me.courier?.missing ?? [];
     return (
-      <div className="mx-auto grid max-w-xl gap-5">
+      <div className="grid max-w-xl gap-5">
         <h1>Cadastro em análise</h1>
         <p className="text-text">A plataforma confere seus dados e o veículo antes de liberar as corridas. Você recebe uma notificação quando for aprovado.</p>
         {me.statusReason && (
@@ -291,7 +297,7 @@ export function CourierHome() {
   }
 
   return (
-    <div className="mx-auto grid max-w-xl gap-5">
+    <div className="grid gap-5">
       <OnlineSwitch />
       {status.offer && <OfferCard offer={status.offer} />}
       {status.active.map((o) => (
@@ -301,7 +307,7 @@ export function CourierHome() {
         <Card className="grid gap-3">
           <h2 className="text-lg">{online ? 'Esperando corridas' : 'Sem corridas agora'}</h2>
           <p className="text-sm text-muted">{online ? 'Quando um pedido ficar pronto perto de você, a oferta aparece aqui com um bip e uma notificação.' : 'Fique online para receber ofertas. Da próxima vez que abrir o app, você volta online sozinho.'}</p>
-          {online && position && <DeliveryMap points={[{ id: 'me', ...position, kind: 'courier', label: 'Você' }]} className="h-52" />}
+          {online && position && <DeliveryMap points={[{ id: 'me', ...position, kind: 'courier', label: 'Você' }]} className="h-52 lg:h-96" />}
         </Card>
       )}
     </div>

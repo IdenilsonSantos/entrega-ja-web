@@ -33,15 +33,22 @@ A API fica no projeto `entrega-ja-api`.
 
 **Entregador e admin:**
 
-![Entregador em uma corrida](docs/prints/entregador.png)
+![Entregador em uma corrida, com o mapa ao lado](docs/prints/entregador.png)
+![Ganhos do entregador](docs/prints/ganhos.png)
 ![Visão geral do admin com o mapa da frota](docs/prints/admin.png)
 ![Pedidos da plataforma](docs/prints/admin-pedidos.png)
 
 **No celular:**
 
-| Vitrine | Cardápio | Acompanhamento | Kanban | Entregador |
-|---|---|---|---|---|
-| ![](docs/prints/cel-vitrine.png) | ![](docs/prints/cel-loja.png) | ![](docs/prints/cel-acompanhamento.png) | ![](docs/prints/cel-kanban.png) | ![](docs/prints/cel-entregador.png) |
+| Vitrine | Cardápio | Produto | Acompanhamento | Kanban | Entregador |
+|---|---|---|---|---|---|
+| ![](docs/prints/cel-vitrine.png) | ![](docs/prints/cel-loja.png) | ![](docs/prints/cel-produto.png) | ![](docs/prints/cel-acompanhamento.png) | ![](docs/prints/cel-kanban.png) | ![](docs/prints/cel-entregador.png) |
+
+**Em movimento** (simulador de teste ligado, velocidade 2x):
+
+| A cliente acompanha a moto chegando | O entregador vê a rota encurtar |
+|---|---|
+| ![Acompanhamento ao vivo](docs/gifs/acompanhamento.gif) | ![Entregador a caminho](docs/gifs/entregador.gif) |
 
 Também: [entrar](docs/prints/entrar.png) e o [catálogo do design system](docs/prints/design-system.png).
 
@@ -108,9 +115,14 @@ O mesmo site serve as duas telas; abaixo de 640px (`sm`) vale o layout de celula
   celular, barra inferior com até 5 itens. Quando sobra item (ou há itens só de computador), a barra
   mostra 4 e o resto vai para **Mais**. Página aberta pelo "Mais" (ou pelo perfil) ganha uma seta de
   **voltar** no topo, e o "Mais" fica marcado como ativo.
-- **Botões:** no celular, botão sozinho na linha ocupa a largura toda (regra no próprio `Button`:
-  único filho do contêiner ou item de grade). Ações do cabeçalho da página descem para uma linha
-  própria e dividem a largura.
+- **Largura:** as páginas dos painéis ocupam a largura toda; onde sobra espaço, o conteúdo vira
+  colunas (Corridas com o mapa ao lado, Loja com horário e automação à direita, Minha conta e
+  Regras em cartões lado a lado).
+- **Botões:** ficam no tamanho do texto. Só ocupam a largura toda quando estão sozinhos na linha
+  (regra no próprio `Button`: único filho do contêiner ou item de grade, no celular). Botões lado a
+  lado (`ButtonRow`, rodapé de `Dialog` e `Drawer`, ações do cabeçalho) não esticam.
+- **Topo dos painéis no celular:** com seletor de loja, a marca sai e, se houver menu **Mais**, o
+  avatar também (o perfil fica em **Mais → Minha conta**), para o nome da loja caber inteiro.
 - **Janelas** viram painel que sobe de baixo; o rodapé de ações fica fixo.
 - Nada rola na horizontal, exceto tabelas e faixas de abas/categorias, que rolam dentro do próprio espaço.
 
@@ -131,7 +143,9 @@ Listas paginadas buscam a próxima página perto do fim (`onEnd`). Grades usam `
 
 - **Página da loja:** as seções do cardápio ficam numa barra fixa. Tocar leva até a seção; rolar
   marca a seção atual (inclusive a última, quando a página acaba antes). Só aparecem seções com produtos.
-- **Vitrine:** as categorias saem das lojas que entregam no endereço escolhido, então nenhuma leva a
+- **Vitrine:** com pedidos em andamento, aparece uma faixa só, a do pedido mais adiantado ("Saiu
+  para entrega" antes de "Esperando a loja aceitar"); os outros viram o link "+N pedidos em
+  andamento". As categorias saem das lojas que entregam no endereço escolhido, então nenhuma leva a
   uma lista vazia; com uma categoria só, a faixa some.
 
 ## Tempo real e notificações

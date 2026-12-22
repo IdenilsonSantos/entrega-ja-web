@@ -21,7 +21,7 @@ export function EarningsPage() {
   if (!e) return <PageLoader />;
   const wd = (d: string) => new Date(d + 'T12:00').toLocaleDateString('pt-BR', { weekday: 'short' }).replace('.', '');
   return (
-    <div className="mx-auto max-w-3xl">
+    <div>
       <PageHeader title="Ganhos" description="Valores das entregas concluídas" />
       <div className="mb-5 grid gap-4 sm:grid-cols-3">
         <Stat label="Hoje" value={money(e.today)} hint={plural(e.todayCount, 'entrega', 'entregas')} />

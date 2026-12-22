@@ -37,9 +37,9 @@ export function ProductDialog({ product, open, onClose, onAdd, disabled }: { pro
       size="md"
       footerFull
       footer={
-        <div className="col-span-full flex w-full min-w-0 items-center gap-3 sm:gap-4">
+        <div className="flex w-full min-w-0 items-center justify-between gap-3">
           <Stepper value={qty} onChange={setQty} min={1} />
-          <Button full className="min-w-0 flex-1 justify-between gap-3 px-5" disabled={!!missing || !!disabled || !product.available} onClick={() => onAdd(chosen, qty, notes.trim())}>
+          <Button className="gap-3 px-5" disabled={!!missing || !!disabled || !product.available} onClick={() => onAdd(chosen, qty, notes.trim())}>
             {disabled ?? (!product.available ? 'Esgotado' : missing ? `Escolha: ${missing.name}` : (
               <>
                 <span>Adicionar</span>

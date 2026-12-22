@@ -30,7 +30,7 @@ export function OrdersPage() {
   const now = active.data?.items ?? [];
 
   return (
-    <div className="mx-auto max-w-2xl">
+    <div>
       <PageHeader title="Pedidos" />
       {now.length > 0 && (
         <section className="mb-8">

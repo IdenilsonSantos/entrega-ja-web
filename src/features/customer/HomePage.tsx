@@ -6,29 +6,36 @@ import { Chip, EmptyState, SearchInput, Skeleton, VirtualList } from '../../ds';
 import { api, qs } from '../../lib/api';
 import { useAuth } from '../../lib/auth';
 import { chunk, useMedia } from '../../lib/useMedia';
-import { ORDER_STATUS } from '../../lib/format';
+import { ACTIVE, ORDER_STATUS } from '../../lib/format';
 import type { Order, Page, Store } from '../../lib/types';
 import { useDelivery } from './location';
 import { StoreRow } from './StoreRow';
 
-/** Pedido em andamento fixo no topo: o mais importante para quem já pediu */
+/** Pedido em andamento fixo no topo: uma faixa só, a do pedido mais adiantado; os outros ficam em "Pedidos" */
 function ActiveOrders() {
   const { me } = useAuth();
   const q = useQuery({ queryKey: ['orders', 'active'], queryFn: () => api.get<Page<Order>>('/orders?scope=active&limit=5'), enabled: me?.role === 'CUSTOMER', refetchInterval: 60_000 });
   const orders = q.data?.items ?? [];
   if (!orders.length) return null;
+  // "Saiu para entrega" vale mais que "Esperando a loja aceitar": quem está chegando aparece primeiro
+  const o = [...orders].sort((a, b) => ACTIVE.indexOf(b.status) - ACTIVE.indexOf(a.status))[0]!;
+  const others = orders.length - 1;
   return (
     <div className="mb-6 grid gap-2">
-      {orders.map((o) => (
-        <Link key={o.id} to={`/pedidos/${o.id}`} className="flex items-center gap-4 rounded-card bg-navy px-5 py-4 text-white no-underline">
-          <span className="grid min-w-0 flex-1">
-            <span className="text-[13px] text-white/70">{o.store.name}</span>
-            <strong className="text-base">{ORDER_STATUS[o.status].customer}</strong>
-          </span>
-          <span className="text-sm font-bold text-primary">Acompanhar</span>
-          <ChevronRight size={18} aria-hidden />
+      <Link to={`/pedidos/${o.id}`} className="flex items-center gap-4 rounded-card bg-navy px-5 py-4 text-white no-underline max-sm:gap-3 max-sm:px-4 max-sm:py-3.5">
+        <span className="grid min-w-0 flex-1">
+          <span className="truncate text-[13px] text-white/70">{o.store.name}</span>
+          <strong className="truncate text-base">{ORDER_STATUS[o.status].customer}</strong>
+        </span>
+        {/* no celular fica só a seta: o texto empurrava a situação do pedido para duas linhas */}
+        <span className="text-sm font-bold text-primary max-sm:sr-only">Acompanhar</span>
+        <ChevronRight size={18} className="shrink-0" aria-hidden />
+      </Link>
+      {others > 0 && (
+        <Link to="/pedidos" className="justify-self-start px-1 text-sm font-bold text-primary-text no-underline hover:underline">
+          +{others} {others === 1 ? 'pedido em andamento' : 'pedidos em andamento'}
         </Link>
-      ))}
+      )}
     </div>
   );
 }

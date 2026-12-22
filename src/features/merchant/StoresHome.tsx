@@ -14,7 +14,7 @@ export function StoresHome() {
   const stores = me?.stores ?? [];
   if (stores.length === 1) return <Navigate to={`/loja/${stores[0].id}`} replace />;
   return (
-    <div className="mx-auto max-w-3xl">
+    <div>
       <PageHeader title="Suas lojas" description="Escolha a loja para ver pedidos, cardápio e equipe." actions={<Link to="/loja/nova" className={buttonClass({ variant: 'outline' })}><Plus size={18} /> Nova loja</Link>} />
       {!stores.length ? (
         <EmptyState icon={Store} title="Você ainda não tem loja" description="Cadastre sua loja ou peça para o dono te convidar para a equipe." action={<Link to="/loja/nova" className={buttonClass()}>Cadastrar loja</Link>} />
@@ -43,7 +43,7 @@ export function NewStorePage() {
   const navigate = useNavigate();
   const toast = useToast();
   return (
-    <div className="mx-auto max-w-3xl">
+    <div>
       <PageHeader title="Cadastrar loja" description="A plataforma confere os dados antes de a loja aparecer para os clientes. Enquanto isso, você já pode montar o cardápio." />
       <StoreForm
         submitLabel="Enviar para análise"

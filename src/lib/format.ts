@@ -18,6 +18,8 @@ export const dateShort = (iso: string) => new Date(iso).toLocaleDateString('pt-B
 export const dateTime = (iso: string) => new Date(iso).toLocaleString('pt-BR', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' });
 export const time = (iso: string) => new Date(iso).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
 export const minutesSince = (iso: string) => Math.max(0, Math.round((Date.now() - new Date(iso).getTime()) / 60000));
+/** Tempo decorrido curto, para selos: "12 min", "1h 20", "3 d" (o selo não cresce sem limite) */
+export const elapsed = (min: number) => (min < 60 ? `${min} min` : min < 24 * 60 ? `${Math.floor(min / 60)}h${min % 60 ? ` ${String(min % 60).padStart(2, '0')}` : ''}` : `${Math.floor(min / (24 * 60))} d`);
 
 export const ORDER_STATUS: Record<OrderStatus, { label: string; tone: Tone; customer: string }> = {
   PENDING: { label: 'Aguardando loja', tone: 'warn', customer: 'Esperando a loja aceitar' },
