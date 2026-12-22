@@ -47,10 +47,11 @@ export function OverviewPage() {
   return (
     <>
       <PageHeader title="Visão geral" description="Hoje na plataforma" />
+      {/* no desktop os avisos dividem a linha toda, quantos forem */}
       {todo.length > 0 && (
-        <ul className="mb-6 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="mb-6 grid gap-2 sm:grid-cols-2 lg:flex">
           {todo.map((t) => (
-            <li key={t.label}>
+            <li key={t.label} className="lg:flex-1">
               <Link to={t.to} className="flex h-full items-center gap-3 rounded-card border border-line bg-surface px-4 py-3 text-ink no-underline hover:border-subtle">
                 <span className={cn('text-2xl font-extrabold tabular-nums', t.urgent && 'text-danger')}>{t.n}</span>
                 <span className="text-sm font-bold">{t.label.replace(/^\d+ /, '')}</span>
@@ -79,9 +80,10 @@ export function OverviewPage() {
           </div>
           <FleetMap className="h-80 rounded-none" />
         </Card>
-        <Card>
+        <Card className="flex flex-col">
           <h2 className="mb-4 text-lg">Pedidos, últimos 14 dias</h2>
-          <BarChart label="Pedidos por dia" data={o.daily.map((d) => ({ label: dd(d.day), value: d.orders, hint: `${dd(d.day)}, ${money(d.gmv)} entregues` }))} />
+          {/* mesma altura do mapa ao lado, sem sobra embaixo do gráfico */}
+          <BarChart height={262} label="Pedidos por dia" data={o.daily.map((d) => ({ label: dd(d.day), value: d.orders, hint: `${dd(d.day)}, ${money(d.gmv)} entregues` }))} />
         </Card>
       </div>
     </>

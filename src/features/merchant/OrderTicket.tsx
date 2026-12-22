@@ -1,6 +1,6 @@
 import { Bike, Search } from 'lucide-react';
 import { Button, ButtonRow, cn } from '../../ds';
-import { money, PAYMENT } from '../../lib/format';
+import { elapsed, money, PAYMENT } from '../../lib/format';
 import type { Order } from '../../lib/types';
 import type { useOrderActions } from './orderActions';
 
@@ -24,7 +24,7 @@ export function OrderTicket({ o, now, actions, onOpen, canAct = true }: { o: Ord
             <span className="text-[26px] leading-none font-extrabold text-ink tabular-nums">#{o.number}</span>
             <span className="mt-1 truncate text-sm text-text">{o.customer?.name}</span>
           </div>
-          <span className={cn('rounded-sm px-2 py-1 text-sm font-bold tabular-nums', min >= late ? 'bg-danger text-white' : min >= warn ? 'bg-warn-soft text-warn' : 'bg-field text-muted')}>{min} min</span>
+          <span className={cn('rounded-sm px-2 py-1 text-sm font-bold tabular-nums', min >= late ? 'bg-danger text-white' : min >= warn ? 'bg-warn-soft text-warn' : 'bg-field text-muted')}>{elapsed(min)}</span>
         </header>
         <ul className="grid gap-1 border-t border-dashed border-line pt-3 text-sm">
           {o.items.map((it, i) => (

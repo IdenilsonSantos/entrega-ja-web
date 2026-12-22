@@ -46,8 +46,8 @@ export function PageHeader({ title, description, actions, back, className }: { t
           {description && <p className="text-sm text-muted">{description}</p>}
         </div>
       </div>
-      {/* no celular as ações descem para uma linha própria e dividem a largura */}
-      {actions && <div className="flex flex-wrap items-center gap-2 max-sm:w-full max-sm:[&>*]:flex-1">{actions}</div>}
+      {/* no celular as ações descem para uma linha própria; só uma ação sozinha ocupa a largura */}
+      {actions && <div className="flex flex-wrap items-center gap-2 max-sm:w-full">{actions}</div>}
     </header>
   );
 }
@@ -188,7 +188,7 @@ export function DescriptionList({ items, className }: { items: { label: ReactNod
   return (
     <dl className={cn('grid gap-3', className)}>
       {items.map((it, i) => (
-        <div key={i} className="grid grid-cols-[minmax(110px,40%)_1fr] gap-3 text-sm">
+        <div key={i} className="grid grid-cols-[minmax(96px,32%)_1fr] gap-3 text-sm">
           <dt className="text-muted">{it.label}</dt>
           <dd className="min-w-0 break-words text-ink">{it.value ?? '—'}</dd>
         </div>

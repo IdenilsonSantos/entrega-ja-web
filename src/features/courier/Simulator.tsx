@@ -31,7 +31,7 @@ export default function Simulator({ target, label }: { target: { lat: number; ln
   if (!simulate) return null;
   return (
     <div className="flex flex-wrap items-center gap-3 rounded-card border border-dashed border-warn p-3 text-[13px] text-warn">
-      <span className="flex-1">Teste: simular o deslocamento até {label}.</span>
+      <span className="min-w-0 flex-1">Teste: simular o deslocamento até {label}.</span>
       <Button size="sm" variant="outline" icon={simulating ? Square : Navigation} onClick={() => setSimulating(!simulating)}>
         {simulating ? 'Parar' : 'Simular'}
       </Button>

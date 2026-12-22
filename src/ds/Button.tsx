@@ -106,7 +106,8 @@ export function CountBadge({ count, className }: { count: number; className?: st
  * a ação única no fim da tela, nunca em par.
  */
 export function ButtonRow({ children, className }: { children: ReactNode; className?: string }) {
-  return <div className={cn('grid auto-cols-fr grid-flow-col gap-2', className)}>{children}</div>;
+  // botões no tamanho do texto, à direita: só crescem quando estão sozinhos na linha
+  return <div className={cn('flex flex-wrap items-center justify-end gap-2', className)}>{children}</div>;
 }
 
 /** Botão de texto, para ações secundárias dentro de frases e cabeçalhos */

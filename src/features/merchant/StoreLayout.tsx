@@ -41,7 +41,7 @@ function OpenToggle({ store }: { store: MerchantStore }) {
       aria-pressed={store.isOpen}
       title={title}
       className={cn(
-        'inline-flex h-10 items-center gap-2 rounded-btn border-[1.5px] px-3 text-sm font-bold whitespace-nowrap transition',
+        'inline-flex h-10 shrink-0 items-center gap-2 rounded-btn border-[1.5px] px-3 text-sm font-bold whitespace-nowrap transition',
         !store.isOpen ? 'border-line bg-surface text-muted hover:border-subtle' : waiting ? 'border-warn bg-warn-soft text-warn' : 'border-success bg-success-soft text-success',
       )}
     >
@@ -56,9 +56,9 @@ function StoreSwitcher({ current }: { current: MerchantStore }) {
   const navigate = useNavigate();
   const stores = me?.stores ?? [];
   return (
-    <div className="flex items-center gap-2 lg:grid lg:gap-2">
+    <div className="flex min-w-0 items-center gap-2 max-lg:flex-1 lg:grid lg:gap-2">
       {stores.length > 1 ? (
-        <Select aria-label="Trocar de loja" value={current.id} onChange={(e) => (e.target.value === 'nova' ? navigate('/loja/nova') : navigate(`/loja/${e.target.value}`))} className="h-10 max-w-[150px] min-w-0 text-sm font-bold lg:max-w-none">
+        <Select aria-label="Trocar de loja" value={current.id} onChange={(e) => (e.target.value === 'nova' ? navigate('/loja/nova') : navigate(`/loja/${e.target.value}`))} className="h-10 min-w-0 flex-1 truncate text-sm font-bold max-lg:pl-3 max-lg:pr-8 max-lg:[background-position:right_12px_center]!">
           {stores.map((s) => (
             <option key={s.id} value={s.id}>
               {s.name}
@@ -67,7 +67,7 @@ function StoreSwitcher({ current }: { current: MerchantStore }) {
           <option value="nova">+ Nova loja</option>
         </Select>
       ) : (
-        <strong className="hidden truncate px-1 text-ink lg:block">{current.name}</strong>
+        <strong className="min-w-0 flex-1 truncate px-1 text-ink">{current.name}</strong>
       )}
       <OpenToggle store={current} />
     </div>

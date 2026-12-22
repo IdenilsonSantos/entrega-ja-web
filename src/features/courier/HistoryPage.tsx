@@ -8,7 +8,7 @@ import { OrderStatusBadge } from '../shared/order';
 export function HistoryPage() {
   const list = usePaged<Order>(['courier', 'orders', 'history'], '/courier/deliveries', { limit: 20 });
   return (
-    <div className="mx-auto max-w-2xl">
+    <div>
       <PageHeader title="Histórico" />
       {list.loading ? (
         <PageLoader />

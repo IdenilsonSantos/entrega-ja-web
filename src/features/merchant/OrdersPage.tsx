@@ -170,7 +170,7 @@ function Board({ open }: { open: (id: string) => void }) {
                 drop(c.status);
               }}
               className={cn(
-                'grid min-h-40 gap-3 rounded-card transition lg:bg-hover/60 lg:p-3',
+                'grid min-h-40 content-start gap-3 rounded-card transition lg:bg-hover/60 lg:p-3',
                 col !== c.status && 'hidden lg:grid',
                 dragging && !canDrop(c.status) && dragging.status !== c.status && 'opacity-45',
                 canDrop(c.status) && 'outline-2 outline-dashed outline-primary/50',

@@ -46,8 +46,9 @@ export function AccountPage({ extra }: { extra?: ReactNode }) {
   };
 
   return (
-    <div className="mx-auto grid max-w-2xl gap-5">
-      <PageHeader title="Minha conta" description={me.email} actions={<Badge tone="primary">{ROLE[me.role]}</Badge>} />
+    // desktop largo: cartões em duas colunas
+    <div className="grid gap-5 xl:grid-cols-2 xl:items-start">
+      <PageHeader title="Minha conta" description={me.email} actions={<Badge tone="primary">{ROLE[me.role]}</Badge>} className="mb-1 xl:col-span-full" />
       <Card className="grid gap-5">
         <div className="flex items-center gap-5">
           <ImagePicker
@@ -87,7 +88,7 @@ export function AccountPage({ extra }: { extra?: ReactNode }) {
         </Button>
       </Card>
 
-      <Button variant="ghost" icon={LogOut} className="justify-self-start" onClick={signOut}>
+      <Button variant="ghost" icon={LogOut} className="justify-self-start xl:col-span-full" onClick={signOut}>
         Sair da conta
       </Button>
     </div>

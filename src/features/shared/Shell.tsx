@@ -102,14 +102,17 @@ export function PanelShell({ nav, header, children, profileTo = '/perfil' }: { n
           {showBack ? (
             <IconButton icon={ArrowLeft} label="Voltar" onClick={back} className="lg:hidden" />
           ) : (
-            <Link to="/" className="no-underline lg:hidden">
-              <Wordmark compact={!!header} />
-            </Link>
+            // com cabeçalho próprio (seletor de loja), a marca sai no celular para o nome caber inteiro
+            !header && (
+              <Link to="/" className="no-underline lg:hidden">
+                <Wordmark />
+              </Link>
+            )
           )}
-          <div className="ml-auto flex min-w-0 items-center gap-2 lg:ml-0">
-            <div className="min-w-0 lg:hidden">{header}</div>
+          <div className={cn('ml-auto flex min-w-0 items-center gap-2 lg:ml-0', header && 'max-lg:flex-1')}>
+            {header && <div className="flex min-w-0 flex-1 lg:hidden">{header}</div>}
             <Bell_ />
-            <Link to={profileTo} className="rounded-full lg:hidden" aria-label="Meu perfil">
+            <Link to={profileTo} className={cn('rounded-full lg:hidden', header && overflow.length > 0 && 'hidden')} aria-label="Meu perfil">
               <Avatar name={me?.name ?? ''} src={me?.avatarUrl} size={40} />
             </Link>
           </div>
@@ -131,6 +134,12 @@ export function PanelShell({ nav, header, children, profileTo = '/perfil' }: { n
               {!!n.count && <span className="rounded-full bg-primary px-2 text-xs text-white">{n.count}</span>}
             </NavLink>
           ))}
+          {header && (
+            // com seletor no topo, o avatar sai da barra do celular para o nome caber; o perfil fica aqui
+            <NavLink to={profileTo} onClick={() => setMore(false)} className="flex items-center gap-3 py-3.5 font-bold text-ink no-underline">
+              <Avatar name={me?.name ?? ''} src={me?.avatarUrl} size={24} /> <span className="flex-1">Minha conta</span>
+            </NavLink>
+          )}
           <button type="button" onClick={signOut} className="flex items-center gap-3 py-3.5 text-left font-bold text-muted">
             <LogOut size={20} aria-hidden /> Sair
           </button>

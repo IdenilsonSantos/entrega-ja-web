@@ -73,7 +73,8 @@ export function Dialog({ open, onClose, title, description, children, footer, fo
         <div className="min-h-0 flex-1 overflow-y-auto px-6 pb-6">{children}</div>
         {footer && (
           <div className="border-t border-line px-6 py-4 pb-[max(16px,env(safe-area-inset-bottom))]">
-            <div className={cn('grid auto-cols-fr grid-flow-col gap-2', !footerFull && 'sm:ml-auto sm:w-fit sm:min-w-[60%]')}>{footer}</div>
+            {/* botões no tamanho do texto, à direita; sozinho no celular, ocupa a linha (regra do Button) */}
+            <div className={cn('flex flex-wrap items-center gap-2', footerFull ? 'w-full' : 'justify-end')}>{footer}</div>
           </div>
         )}
       </div>
@@ -101,7 +102,7 @@ export function Drawer({ open, onClose, title, subtitle, children, footer, width
           <IconButton icon={X} label="Fechar" size="sm" onClick={onClose} data-close />
         </div>
         <div className="min-h-0 flex-1 overflow-y-auto px-6 py-5">{children}</div>
-        {footer && <div className="grid auto-cols-fr grid-flow-col gap-2 border-t border-line px-6 py-4">{footer}</div>}
+        {footer && <div className="flex flex-wrap items-center justify-end gap-2 border-t border-line px-6 py-4">{footer}</div>}
       </div>
     </div>,
     document.body,
